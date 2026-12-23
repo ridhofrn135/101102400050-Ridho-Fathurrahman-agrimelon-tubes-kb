@@ -1,0 +1,4 @@
+Metode,J terbaik,Waktu (detik),Evaluasi
+Brute force,230.94,0.03,40320
+GA K4 (terbaik 5 seed),230.94,0.65,59600
+GA K4 (rata-rata 5 seed),231.35,-,-
