@@ -1,0 +1,4 @@
+numpy>=1.24
+matplotlib>=3.7
+networkx>=3.0   # hanya untuk verifikasi hasil pencarian (tests), bukan untuk algoritma
+pytest>=7.0     # opsional, untuk menjalankan tests/

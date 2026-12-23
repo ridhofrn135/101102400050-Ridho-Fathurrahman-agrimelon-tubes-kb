@@ -1,0 +1,310 @@
+{
+  "grid": [
+    "S.........w....mmmm.",
+    "...............mmmm.",
+    "..........w..##mmmm.",
+    ".....mmmmmw..##.....",
+    ".....mmmmmw.........",
+    ".....mmmmm..........",
+    ".....mmmmmw.......#.",
+    "..........w.......#.",
+    "..###.....w.......#.",
+    "..###.....w.........",
+    "..###.....w.mmmmm.#.",
+    "..........w.mmmmm.#.",
+    "###.####..w.mmmmm.#.",
+    "..........wwwwwwwwww",
+    "..........####......",
+    "..mmmmm...####......",
+    "..mmmmm...####......",
+    "..mmmmm.....mmmmmm..",
+    "............mmmmmm..",
+    "............mmmmmm.."
+  ],
+  "terrain_cost": {
+    ".": 1,
+    "m": 3,
+    "w": 5,
+    "S": 1
+  },
+  "melons": [
+    {
+      "id": 0,
+      "pos": [
+        2,
+        6
+      ],
+      "ripeness": 85
+    },
+    {
+      "id": 1,
+      "pos": [
+        1,
+        14
+      ],
+      "ripeness": 40
+    },
+    {
+      "id": 2,
+      "pos": [
+        5,
+        3
+      ],
+      "ripeness": 95
+    },
+    {
+      "id": 3,
+      "pos": [
+        4,
+        12
+      ],
+      "ripeness": 60
+    },
+    {
+      "id": 4,
+      "pos": [
+        8,
+        7
+      ],
+      "ripeness": 25
+    },
+    {
+      "id": 5,
+      "pos": [
+        7,
+        16
+      ],
+      "ripeness": 75
+    },
+    {
+      "id": 6,
+      "pos": [
+        11,
+        9
+      ],
+      "ripeness": 90
+    },
+    {
+      "id": 7,
+      "pos": [
+        14,
+        4
+      ],
+      "ripeness": 50
+    },
+    {
+      "id": 8,
+      "pos": [
+        16,
+        15
+      ],
+      "ripeness": 70
+    },
+    {
+      "id": 9,
+      "pos": [
+        18,
+        8
+      ],
+      "ripeness": 35
+    }
+  ],
+  "fuzzy": {
+    "ripeness": {
+      "range": [
+        0,
+        100
+      ],
+      "sets": {
+        "belum_matang": [
+          "trap",
+          0,
+          0,
+          30,
+          50
+        ],
+        "hampir_matang": [
+          "tri",
+          30,
+          55,
+          80
+        ],
+        "matang": [
+          "trap",
+          60,
+          85,
+          100,
+          100
+        ]
+      }
+    },
+    "distance": {
+      "range": [
+        0,
+        40
+      ],
+      "sets": {
+        "dekat": [
+          "trap",
+          0,
+          0,
+          8,
+          16
+        ],
+        "sedang": [
+          "tri",
+          8,
+          20,
+          32
+        ],
+        "jauh": [
+          "trap",
+          24,
+          32,
+          40,
+          40
+        ]
+      }
+    },
+    "priority": {
+      "range": [
+        0,
+        100
+      ],
+      "sets": {
+        "rendah": [
+          "trap",
+          0,
+          0,
+          20,
+          40
+        ],
+        "sedang": [
+          "tri",
+          30,
+          50,
+          70
+        ],
+        "tinggi": [
+          "trap",
+          60,
+          80,
+          100,
+          100
+        ]
+      }
+    },
+    "rules": {
+      "belum_matang": {
+        "dekat": "rendah",
+        "sedang": "rendah",
+        "jauh": "rendah"
+      },
+      "hampir_matang": {
+        "dekat": "sedang",
+        "sedang": "sedang",
+        "jauh": "rendah"
+      },
+      "matang": {
+        "dekat": "tinggi",
+        "sedang": "tinggi",
+        "jauh": "sedang"
+      }
+    }
+  },
+  "ga": {
+    "population": 200,
+    "generations": 300,
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.1,
+    "tournament_size": 3,
+    "elitism": 2,
+    "lambda": 1.0,
+    "seed": 42
+  },
+  "experiments": {
+    "search_pairs": [
+      [
+        "S",
+        0
+      ],
+      [
+        "S",
+        9
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "timing_repeats": 10,
+    "fuzzy_cases": [
+      [
+        0,
+        0
+      ],
+      [
+        100,
+        40
+      ],
+      [
+        50,
+        16
+      ],
+      [
+        85,
+        5
+      ],
+      [
+        30,
+        35
+      ],
+      [
+        55,
+        20
+      ]
+    ],
+    "ga_combos": [
+      {
+        "name": "K1",
+        "population": 50,
+        "generations": 100,
+        "mutation_rate": 0.05
+      },
+      {
+        "name": "K2",
+        "population": 100,
+        "generations": 200,
+        "mutation_rate": 0.1
+      },
+      {
+        "name": "K3",
+        "population": 100,
+        "generations": 200,
+        "mutation_rate": 0.2
+      },
+      {
+        "name": "K4",
+        "population": 200,
+        "generations": 300,
+        "mutation_rate": 0.1
+      }
+    ],
+    "ga_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "bruteforce_melons": 8
+  }
+}
